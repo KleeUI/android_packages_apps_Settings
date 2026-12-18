@@ -140,6 +140,14 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
     @Override
     public void onBindViewHolder(@NonNull PreferenceViewHolder holder, int position) {
         super.onBindViewHolder(holder, position);
+        // AndroidX clears the background on copy-only rows. SettingsLib then adds a card
+        // and an extra inset. Keep the firmware page's own text padding and copy behavior.
+        Preference item = getItem(position);
+        if (item != null && item.getLayoutResource() == R.layout.klee_firmware_row
+                && !item.isSelectable() && item.isCopyingEnabled()) {
+            holder.itemView.setBackground(null);
+            holder.itemView.setPadding(0, 0, 0, 0);
+        }
         updateBackground(holder, position);
     }
 
@@ -498,6 +506,10 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
     }
 
     private @DrawableRes int getBackgroundRes(int position, boolean isHighlighted) {
+        Preference item = getItem(position);
+        if (item != null && item.getLayoutResource() == R.layout.klee_firmware_row) {
+            return isHighlighted ? mHighlightBackgroundRes : android.R.color.transparent;
+        }
         int backgroundRes = (isHighlighted) ? mHighlightBackgroundRes : mNormalBackgroundRes;
         if (SettingsThemeHelper.isExpressiveTheme(mContext)) {
             Log.d(TAG, "[Expressive Theme] get rounded background, highlight = " + isHighlighted);

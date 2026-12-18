@@ -51,6 +51,7 @@ import com.android.settings.core.SubSettingLauncher;
 import com.android.settings.datausage.BillingCycleScreen;
 import com.android.settings.datausage.BillingCycleSettings;
 import com.android.settings.deviceinfo.firmwareversion.FirmwareVersionScreen;
+import com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings;
 import com.android.settings.display.ColorModePreferenceFragment;
 import com.android.settings.display.ColorModeScreen;
 import com.android.settings.emergency.EmergencyDashboardFragment;
@@ -171,7 +172,7 @@ public class Settings extends SettingsActivity {
     public static class MyDeviceInfoActivity extends SettingsActivity { /* empty */ }
     public static class FirmwareVersionActivity extends CatalystSettingsActivity {
         public FirmwareVersionActivity() {
-            super(FirmwareVersionScreen.KEY);
+            super(FirmwareVersionScreen.KEY, FirmwareVersionSettings.class);
         }
     }
     public static class ModuleLicensesActivity extends SettingsActivity { /* empty */ }

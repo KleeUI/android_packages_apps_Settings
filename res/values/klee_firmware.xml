@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 The KleeUI Project. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="klee_firmware_brand" translatable="false">KleeUI</string>
+    <string name="klee_firmware_version" translatable="false">KleeUI version</string>
+    <string name="klee_firmware_maintainer" translatable="false">Maintainer</string>
+    <string name="klee_firmware_author" translatable="false">herobrinejjjj</string>
+    <dimen name="klee_firmware_padding">28dp</dimen>
+</resources>
