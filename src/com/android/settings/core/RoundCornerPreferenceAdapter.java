@@ -28,6 +28,7 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceGroupAdapter;
 import androidx.preference.PreferenceViewHolder;
 
+import com.android.settings.widget.HomepagePreferenceLayoutHelper.HomepagePreferenceLayout;
 import com.android.settingslib.widget.SettingsThemeHelper;
 import com.android.settingslib.widget.theme.R;
 
@@ -78,6 +79,16 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
 
         if ((CornerType & ROUND_CORNER_CENTER) == 0) {
             return 0;
+        }
+
+        if (!isSelected && getItem(position) instanceof HomepagePreferenceLayout) {
+            return switch (CornerType & (ROUND_CORNER_TOP | ROUND_CORNER_BOTTOM)) {
+                case ROUND_CORNER_TOP -> com.android.settings.R.drawable.klee_home_row_top;
+                case ROUND_CORNER_BOTTOM -> com.android.settings.R.drawable.klee_home_row_bottom;
+                case ROUND_CORNER_TOP | ROUND_CORNER_BOTTOM ->
+                        com.android.settings.R.drawable.klee_home_row_single;
+                default -> com.android.settings.R.drawable.klee_home_row_middle;
+            };
         }
 
         if (((CornerType & ROUND_CORNER_TOP) != 0) && ((CornerType & ROUND_CORNER_BOTTOM) == 0)) {

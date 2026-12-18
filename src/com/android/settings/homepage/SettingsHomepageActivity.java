@@ -76,7 +76,6 @@ import com.android.settings.flags.Flags;
 import com.android.settings.homepage.contextualcards.ContextualCardsFragment;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.safetycenter.SafetyCenterManagerWrapper;
-import com.android.settingslib.Utils;
 import com.android.settingslib.core.lifecycle.HideNonSystemOverlayMixin;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
@@ -110,6 +109,7 @@ public class SettingsHomepageActivity extends FragmentActivity implements
 
     private TopLevelSettings mMainFragment;
     private View mHomepageView;
+    private KleeAccountHeader mAccountHeader;
     private View mSuggestionView;
     private CategoryMixin mCategoryMixin;
     private Set<HomepageLoadedListener> mLoadedListeners;
@@ -262,6 +262,7 @@ public class SettingsHomepageActivity extends FragmentActivity implements
         mLoadedListeners = new ArraySet<>();
 
         initSearchBarView();
+        mAccountHeader = new KleeAccountHeader(this);
 
         getLifecycle().addObserver(new HideNonSystemOverlayMixin(this));
         mCategoryMixin = new CategoryMixin(this);
@@ -319,6 +320,22 @@ public class SettingsHomepageActivity extends FragmentActivity implements
             mCallback = new SplitInfoCallback(this);
             mSplitControllerAdapter.addSplitListener(this, Runnable::run, mCallback);
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (mAccountHeader != null) {
+            mAccountHeader.start();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        if (mAccountHeader != null) {
+            mAccountHeader.stop();
+        }
+        super.onPause();
     }
 
     @Override
@@ -427,19 +444,16 @@ public class SettingsHomepageActivity extends FragmentActivity implements
     }
 
     private void updateHomepageBackground() {
-        if (!mIsEmbeddingActivityEnabled) {
-            return;
-        }
-
         final Window window = getWindow();
-        final int color = mIsTwoPane
+        final int color = mIsEmbeddingActivityEnabled && mIsTwoPane
                 ? getColor(R.color.settings_two_pane_background_color)
-                : Utils.getColorAttrDefaultColor(this, android.R.attr.colorBackground);
+                : getColor(R.color.klee_home_canvas);
 
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
 
-        // Update content background.
+        // Include the cutout and gesture insets even when embedding is disabled.
         findViewById(android.R.id.content).setBackgroundColor(color);
+        findViewById(R.id.settings_homepage_container).setBackgroundColor(color);
         //Update search bar background
         findViewById(R.id.app_bar_container).setBackgroundColor(color);
     }

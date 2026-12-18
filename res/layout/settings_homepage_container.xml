@@ -19,6 +19,8 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/settings_homepage_container"
+    android:background="@color/klee_home_canvas"
+    android:clipToOutline="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -32,8 +34,10 @@
             android:id="@+id/homepage_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="-8dp"
+            android:paddingTop="4dp"
             android:orientation="vertical">
+
+            <include layout="@layout/klee_google_account_card" />
 
             <FrameLayout
                 android:id="@+id/suggestion_content"
@@ -71,12 +75,49 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:paddingTop="@dimen/search_bar_container_top_padding"
-            android:paddingBottom="@dimen/settingslib_expressive_space_extrasmall4"
+            android:paddingBottom="10dp"
             android:paddingStart="?android:attr/listPreferredItemPaddingStart"
             android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
-            android:background="?android:attr/colorBackground">
+            android:gravity="center_vertical"
+            android:background="@color/klee_home_canvas">
 
-            <include layout="@layout/search_bar"/>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="4dp"
+                android:paddingEnd="8dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:accessibilityHeading="true"
+                    android:fontFamily="sans-serif"
+                    android:textStyle="bold"
+                    android:textSize="34sp"
+                    android:maxLines="2"
+                    android:ellipsize="end"
+                    android:textColor="@color/klee_home_ink"
+                    android:drawableEnd="@drawable/klee_title_clover"
+                    android:drawablePadding="9dp"
+                    android:text="@string/settings_label" />
+            </LinearLayout>
+
+            <!-- The search provider hides the parent if search is unavailable. -->
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp">
+                <ImageButton
+                    android:id="@+id/search_action_bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/klee_search_button"
+                    android:contentDescription="@string/homepage_search"
+                    android:src="@drawable/ic_homepage_search"
+                    android:tint="@color/klee_home_accent" />
+            </FrameLayout>
 
         </LinearLayout>
     </com.google.android.material.appbar.AppBarLayout>

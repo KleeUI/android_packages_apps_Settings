@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 The KleeUI Project. SPDX-License-Identifier: Apache-2.0 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="124dp" android:height="96dp" android:autoMirrored="true"
+    android:viewportWidth="124" android:viewportHeight="96">
+    <path android:fillColor="#00000000" android:strokeColor="#3DFFD496" android:strokeWidth="0.8"
+        android:pathData="M33,96 C20,22 87,-19 136,14 M53,103 C39,61 79,8 135,32" />
+    <group android:translateX="86" android:translateY="66">
+        <group android:scaleX="4" android:scaleY="4" android:rotation="20">
+            <group android:translateX="-12" android:translateY="-12">
+                <path android:fillColor="#1FFFD994" android:pathData="M12,11 C10.5,9 6.9,6.3 6.9,4.1 C6.9,1.3 10,0.4 12,2.6 C14,0.4 17.1,1.3 17.1,4.1 C17.1,6.3 13.5,9 12,11 Z M13,12 C15,10.5 17.7,6.9 19.9,6.9 C22.7,6.9 23.6,10 21.4,12 C23.6,14 22.7,17.1 19.9,17.1 C17.7,17.1 15,13.5 13,12 Z M12,13 C13.5,15 17.1,17.7 17.1,19.9 C17.1,22.7 14,23.6 12,21.4 C10,23.6 6.9,22.7 6.9,19.9 C6.9,17.7 10.5,15 12,13 Z M11,12 C9,13.5 6.3,17.1 4.1,17.1 C1.3,17.1 0.4,14 2.6,12 C0.4,10 1.3,6.9 4.1,6.9 C6.3,6.9 9,10.5 11,12 Z" />
+            </group>
+        </group>
+    </group>
+    <path android:fillColor="#FFFFD899"
+        android:pathData="M103,10 Q104,17 109,17 Q104,18 103,24 Q102,18 97,17 Q102,17 103,10 Z M97,73 Q98,77 101,78 Q98,79 97,83 Q96,79 93,78 Q96,77 97,73 Z M82,8 L84,11 L82,14 L80,11 Z" />
+</vector>

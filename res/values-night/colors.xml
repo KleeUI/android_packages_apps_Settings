@@ -18,16 +18,26 @@
     xmlns:androidprv="http://schemas.android.com/apk/prv/res/android">
 
     <!-- Dashboard/homepage icon colors -->
-    <color name="homepage_blue_variant_bg">@color/m3_ref_palette_blue_variant80</color>
-    <color name="homepage_blue_bg">@color/m3_ref_palette_blue80</color>
-    <color name="homepage_pink_bg">@color/m3_ref_palette_pink80</color>
-    <color name="homepage_orange_bg">@color/m3_ref_palette_orange80</color>
-    <color name="homepage_yellow_bg">@color/m3_ref_palette_yellow80</color>
-    <color name="homepage_green_bg">@color/m3_ref_palette_green80</color>
-    <color name="homepage_grey_bg">@color/m3_ref_palette_grey80</color>
-    <color name="homepage_cyan_bg">@color/m3_ref_palette_cyan80</color>
-    <color name="homepage_red_bg">@color/m3_ref_palette_red80</color>
-    <color name="homepage_purple_bg">@color/m3_ref_palette_purple80</color>
+    <color name="homepage_blue_variant_fg">#FFDCCC</color>
+    <color name="homepage_blue_variant_bg">#932F30</color>
+    <color name="homepage_blue_fg">#FFD8DB</color>
+    <color name="homepage_blue_bg">#843141</color>
+    <color name="homepage_pink_fg">#FFDECD</color>
+    <color name="homepage_pink_bg">#943D2E</color>
+    <color name="homepage_orange_fg">#FFDF9E</color>
+    <color name="homepage_orange_bg">#764126</color>
+    <color name="homepage_yellow_fg">#FFE29C</color>
+    <color name="homepage_yellow_bg">#704A1E</color>
+    <color name="homepage_green_fg">#C8F9DD</color>
+    <color name="homepage_green_bg">#305644</color>
+    <color name="homepage_grey_fg">#FFDCBF</color>
+    <color name="homepage_grey_bg">#59433D</color>
+    <color name="homepage_cyan_fg">#D0EBFF</color>
+    <color name="homepage_cyan_bg">#344F60</color>
+    <color name="homepage_red_fg">#FFD1CA</color>
+    <color name="homepage_red_bg">#952D32</color>
+    <color name="homepage_purple_fg">#FFE1F2</color>
+    <color name="homepage_purple_bg">#603B4F</color>
 
     <color name="contextual_card_background">@*android:color/material_grey_900</color>
     <color name="notification_importance_button_unselected">#5F6368</color>

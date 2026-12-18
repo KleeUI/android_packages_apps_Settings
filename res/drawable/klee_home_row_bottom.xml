@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 The KleeUI Project. SPDX-License-Identifier: Apache-2.0 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?android:colorControlHighlight"
+    android:paddingStart="32dp"
+    android:paddingEnd="32dp">
+    <item
+        android:start="?android:attr/listPreferredItemPaddingStart"
+        android:end="?android:attr/listPreferredItemPaddingEnd">
+        <layer-list android:paddingMode="stack">
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/klee_home_outline" />
+                    <corners
+                        android:bottomLeftRadius="20dp"
+                        android:bottomRightRadius="20dp" />
+                </shape>
+            </item>
+            <item
+                android:left="1dp"
+                android:bottom="1dp"
+                android:right="1dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/klee_home_card" />
+                    <corners
+                        android:bottomLeftRadius="19dp"
+                        android:bottomRightRadius="19dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</ripple>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 The KleeUI Project. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <color name="klee_home_canvas">#F9EEE5</color>
+    <color name="klee_home_card">#FFFFFF</color>
+    <color name="klee_home_outline">#E8CFC0</color>
+    <color name="klee_home_ink">#392322</color>
+    <color name="klee_home_muted">#79635E</color>
+    <color name="klee_home_accent">#B52B34</color>
+    <color name="klee_search_surface">#FFE4D2</color>
+    <color name="klee_berry">#991F33</color>
+    <color name="klee_ember">#BE3E23</color>
+    <color name="klee_arrow">#A88478</color>
+</resources>

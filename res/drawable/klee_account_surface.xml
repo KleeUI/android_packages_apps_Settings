@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 The KleeUI Project. SPDX-License-Identifier: Apache-2.0 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="24dp" />
+    <gradient android:startColor="@color/klee_berry" android:endColor="@color/klee_ember"
+        android:angle="0" />
+    <stroke android:width="1dp" android:color="#38FFCD80" />
+</shape>

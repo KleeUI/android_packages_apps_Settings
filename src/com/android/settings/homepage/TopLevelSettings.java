@@ -23,6 +23,7 @@ import android.app.ActivityManager;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.content.res.Configuration;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.provider.SearchIndexableResource;
 import android.text.TextUtils;
@@ -236,6 +237,37 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
         if (mHighlightMixin != null) {
             mHighlightMixin.highlightPreferenceIfNeeded();
         }
+    }
+
+    @Override
+    protected boolean isPreferenceSpacingEnabled() {
+        // Adjacent homepage rows share one surface. Keep spacing at category boundaries only.
+        return false;
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        setDivider(null);
+        if (!SettingsThemeHelper.isExpressiveTheme(requireContext())) {
+            return;
+        }
+        final int gap = getResources().getDimensionPixelSize(
+                com.android.settingslib.widget.theme.R.dimen.settingslib_expressive_space_extrasmall1);
+        getListView().addItemDecoration(new RecyclerView.ItemDecoration() {
+            @Override
+            public void getItemOffsets(@NonNull Rect outRect, @NonNull View child,
+                    @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
+                int position = parent.getChildAdapterPosition(child);
+                if (position != RecyclerView.NO_POSITION
+                        && parent.getAdapter() instanceof RoundCornerPreferenceAdapter adapter
+                        && adapter.getItem(position) instanceof PreferenceCategory) {
+                    // Restore the two original edge gaps around each category spacer.
+                    outRect.top = position == 0 ? 0 : gap;
+                    outRect.bottom = gap;
+                }
+            }
+        });
     }
 
     @Override

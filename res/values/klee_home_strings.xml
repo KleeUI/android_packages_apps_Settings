@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 The KleeUI Project. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="klee_sign_in">Sign in to Google</string>
+    <string name="klee_google_subtitle">Account, sync and backup</string>
+    <string name="klee_google_signed_in">Google Account</string>
+    <string name="klee_google_manage">Manage accounts and sync</string>
+    <string name="klee_google_missing">Google services unavailable</string>
+    <string name="klee_google_explain">Google sign-in is unavailable on this device. Install and enable Google Play services to sign in here. You can still manage your other accounts.</string>
+    <string name="klee_google_blocked">Adding accounts is restricted</string>
+    <string name="klee_google_blocked_detail">Your user or device policy does not allow adding a Google Account.</string>
+    <string name="klee_google_problem">Could not open account settings. Try again later.</string>
+</resources>

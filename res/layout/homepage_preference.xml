@@ -22,7 +22,7 @@
     android:layout_height="wrap_content"
     android:paddingStart="?android:attr/listPreferredItemPaddingStart"
     android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
-    android:minHeight="72dp"
+    android:minHeight="64dp"
     android:gravity="center_vertical"
     android:background="?android:attr/selectableItemBackground"
     android:clipToPadding="false"
@@ -52,10 +52,10 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:paddingTop="16dp"
-        android:paddingBottom="16dp"
+        android:paddingTop="11dp"
+        android:paddingBottom="11dp"
         android:paddingStart="@dimen/homepage_preference_text_padding_start"
-        android:paddingEnd="16dp">
+        android:paddingEnd="8dp">
 
         <TextView
             android:id="@android:id/title"
@@ -65,6 +65,7 @@
             android:textAlignment="viewStart"
             android:singleLine="true"
             android:textAppearance="?android:attr/textAppearanceListItem"
+            android:fontFamily="sans-serif-medium"
             android:hyphenationFrequency="normalFast"
             android:lineBreakWordStyle="phrase"
             android:ellipsize="marquee"/>
@@ -84,4 +85,12 @@
             android:lineBreakWordStyle="phrase"
             style="@style/PreferenceSummaryTextStyle"/>
     </RelativeLayout>
+
+    <ImageView
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginEnd="14dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_chevron_right_24dp"
+        android:tint="@color/klee_arrow" />
 </LinearLayout>

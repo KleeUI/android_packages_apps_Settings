@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 The KleeUI Project. SPDX-License-Identifier: Apache-2.0 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/klee_google_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="?android:attr/listPreferredItemPaddingStart"
+    android:layout_marginEnd="?android:attr/listPreferredItemPaddingEnd"
+    android:background="@drawable/klee_account_surface"
+    android:clipToOutline="true"
+    android:foreground="?android:attr/selectableItemBackground"
+    android:focusable="true"
+    android:clickable="true"
+    android:screenReaderFocusable="true">
+
+    <ImageView
+        android:layout_width="124dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:scaleType="fitXY"
+        android:importantForAccessibility="no"
+        android:src="@drawable/klee_account_motif" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingVertical="16dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="12dp"
+        android:gravity="center_vertical">
+        <ImageView
+            android:id="@+id/klee_google_avatar"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:scaleType="centerCrop"
+            android:padding="2dp"
+            android:clipToOutline="true"
+            android:background="@drawable/klee_avatar_ring"
+            android:importantForAccessibility="no"
+            android:src="@drawable/klee_settings_avatar" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="6dp"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/klee_google_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFBF3"
+                android:text="@string/klee_sign_in" />
+            <TextView
+                android:id="@+id/klee_google_summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:textSize="14sp"
+                android:textColor="#FFFFE9D1"
+                android:text="@string/klee_google_subtitle" />
+        </LinearLayout>
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron_right_24dp"
+            android:tint="#FFFFE7C6" />
+    </LinearLayout>
+</FrameLayout>
