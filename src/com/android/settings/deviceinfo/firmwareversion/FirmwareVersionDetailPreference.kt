@@ -23,7 +23,6 @@ import android.os.SystemClock
 import android.os.UserHandle
 import android.os.UserManager
 import androidx.preference.Preference
-import com.android.internal.app.PlatLogoActivity
 import com.android.settings.R
 import com.android.settings.Utils
 import com.android.settings.contract.TAG_DEVICE_STATE_PREFERENCE
@@ -61,9 +60,7 @@ class FirmwareVersionDetailPreference :
     override fun tags(context: Context) = arrayOf(TAG_DEVICE_STATE_PREFERENCE)
 
     override fun intent(context: Context): Intent? =
-        Intent(Intent.ACTION_MAIN)
-            .setClassName("android", PlatLogoActivity::class.java.name)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        SparkNightActivity.launchIntent(context)
 
     override val supportsWrite = false
 
@@ -87,7 +84,8 @@ class FirmwareVersionDetailPreference :
         // remove oldest hit and check whether there are 3 clicks within 500ms
         for (index in 1..<ACTIVITY_TRIGGER_COUNT) hits[index - 1] = hits[index]
         hits[ACTIVITY_TRIGGER_COUNT - 1] = SystemClock.uptimeMillis()
-        if (hits[ACTIVITY_TRIGGER_COUNT - 1] - hits[0] > DELAY_TIMER_MILLIS) return true
+        if (hits[0] == 0L || hits.last() - hits[0] > DELAY_TIMER_MILLIS) return true
+        hits.fill(0L)
 
         val context = preference.context
         val userManager = context.getSystemService(Context.USER_SERVICE) as? UserManager

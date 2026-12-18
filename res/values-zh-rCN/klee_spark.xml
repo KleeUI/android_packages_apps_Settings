@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 The KleeUI Project. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="klee_spark_name">四叶花火夜</string>
+    <string name="klee_spark_hint">轻触放烟花 · 长按连发</string>
+</resources>

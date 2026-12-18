@@ -1797,6 +1797,12 @@
                        android:value="true" />
         </activity>
 
+        <activity android:name=".deviceinfo.firmwareversion.SparkNightActivity"
+            android:exported="false"
+            android:label="@string/klee_spark_name"
+            android:launchMode="singleTop"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+
         <activity android:name=".Settings$FirmwareVersionActivity"
             android:label="@string/firmware_version"
             android:exported="true">

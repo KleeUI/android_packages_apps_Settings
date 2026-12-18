@@ -56,6 +56,9 @@ class FirmwareVersionDetailPreferenceTest {
     fun onPreferenceClick_hits() {
         prepareClick()
         assertThat(firmwareVersionDetailPreference.onPreferenceClick(preference)).isFalse()
+        assertThat(firmwareVersionDetailPreference.intent(context)?.component?.className)
+            .isEqualTo(SparkNightActivity::class.java.name)
+        assertThat(firmwareVersionDetailPreference.onPreferenceClick(preference)).isTrue()
     }
 
     @Test

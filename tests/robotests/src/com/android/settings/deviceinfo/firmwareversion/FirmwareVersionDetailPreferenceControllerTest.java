@@ -27,6 +27,7 @@ import static org.mockito.Mockito.when;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
+import android.os.SystemClock;
 import android.os.UserManager;
 
 import androidx.preference.Preference;
@@ -71,29 +72,35 @@ public class FirmwareVersionDetailPreferenceControllerTest {
 
     @Test
     public void handleSettingClicked_userRestricted_shouldDoNothing() {
-        final long[] hits = ReflectionHelpers.getField(mController, "mHits");
-        hits[0] = Long.MAX_VALUE;
+        SystemClock.sleep(501);
         when(mUserManager.hasUserRestriction(UserManager.DISALLOW_FUN)).thenReturn(true);
 
         mController.handlePreferenceTreeClick(mPreference);
+        mController.handlePreferenceTreeClick(mPreference);
+        mController.handlePreferenceTreeClick(mPreference);
 
+        verify(mUserManager).hasUserRestriction(UserManager.DISALLOW_FUN);
         verify(mContext, never()).startActivity(any());
     }
 
     @Test
     public void handleSettingClicked_userNotRestricted_shouldStartActivity() {
-        final long[] hits = ReflectionHelpers.getField(mController, "mHits");
-        hits[0] = Long.MAX_VALUE;
+        SystemClock.sleep(501);
         when(mUserManager.hasUserRestriction(UserManager.DISALLOW_FUN)).thenReturn(false);
 
+        mController.handlePreferenceTreeClick(mPreference);
+        mController.handlePreferenceTreeClick(mPreference);
+        verify(mContext, never()).startActivity(any());
+        mController.handlePreferenceTreeClick(mPreference);
         mController.handlePreferenceTreeClick(mPreference);
 
         final ArgumentCaptor<Intent> captor = ArgumentCaptor.forClass(Intent.class);
         verify(mContext).startActivity(captor.capture());
         assertThat(captor.getValue().getAction()).isEqualTo(Intent.ACTION_MAIN);
-        assertThat(captor.getValue().getComponent().getPackageName()).isEqualTo("android");
+        assertThat(captor.getValue().getComponent().getPackageName())
+                .isEqualTo(mContext.getPackageName());
         assertThat(captor.getValue().getComponent().getClassName()).isEqualTo(
-                com.android.internal.app.PlatLogoActivity.class.getName());
+                SparkNightActivity.class.getName());
         assertThat(captor.getValue().getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK).isGreaterThan(0);
     }
 

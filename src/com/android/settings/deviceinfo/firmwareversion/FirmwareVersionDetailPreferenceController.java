@@ -87,7 +87,8 @@ public class FirmwareVersionDetailPreferenceController extends BasePreferenceCon
         }
         arrayCopy();
         mHits[mHits.length - 1] = SystemClock.uptimeMillis();
-        if (mHits[0] >= (SystemClock.uptimeMillis() - DELAY_TIMER_MILLIS)) {
+        if (mHits[0] != 0 && mHits[0] >= (SystemClock.uptimeMillis() - DELAY_TIMER_MILLIS)) {
+            java.util.Arrays.fill(mHits, 0L);
             if (mUserManager.hasUserRestriction(UserManager.DISALLOW_FUN)) {
                 if (mFunDisallowedAdmin != null && !mFunDisallowedBySystem) {
                     RestrictedLockUtils.sendShowAdminSupportDetailsIntent(mContext,
@@ -97,10 +98,7 @@ public class FirmwareVersionDetailPreferenceController extends BasePreferenceCon
                 return true;
             }
 
-            final Intent intent = new Intent(Intent.ACTION_MAIN)
-                    .setClassName(
-                            "android", com.android.internal.app.PlatLogoActivity.class.getName())
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            final Intent intent = SparkNightActivity.launchIntent(mContext);
             try {
                 mContext.startActivity(intent);
             } catch (Exception e) {
